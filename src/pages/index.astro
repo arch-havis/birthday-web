@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import BirthdayApp from '../components/BirthdayApp';
+import { getPhotoList } from '../lib/photos';
+
+const name = import.meta.env.PUBLIC_BIRTHDAY_NAME || "Friend";
+const date = import.meta.env.PUBLIC_BIRTHDAY_DATE || new Date().toISOString();
+const age = import.meta.env.PUBLIC_BIRTHDAY_AGE || "??";
+const giftTitle = import.meta.env.PUBLIC_GIFT_TITLE || "Voucher Spesial 🎁";
+const giftText = import.meta.env.PUBLIC_GIFT_TEXT || "Sebuah hadiah spesial untukmu!";
+const giftSubtitle = import.meta.env.PUBLIC_GIFT_SUBTITLE || "Dengan cinta 💖";
+const photos = getPhotoList();
+
+// Warn if env vars are not configured
+if (!import.meta.env.PUBLIC_BIRTHDAY_NAME) {
+  console.warn("[Birthday] PUBLIC_BIRTHDAY_NAME not set — using default");
+}
+if (!import.meta.env.PUBLIC_BIRTHDAY_DATE) {
+  console.warn("[Birthday] PUBLIC_BIRTHDAY_DATE not set — using current date");
+}
+if (!import.meta.env.PUBLIC_BIRTHDAY_AGE) {
+  console.warn("[Birthday] PUBLIC_BIRTHDAY_AGE not set — using ??");
+}
+---
+
+<Layout title={`🎂 Happy Birthday ${name}!`}>
+  <BirthdayApp
+    client:load
+    name={name}
+    date={date}
+    age={age}
+    photos={photos}
+    giftTitle={giftTitle}
+    giftText={giftText}
+    giftSubtitle={giftSubtitle}
+  />
+</Layout>

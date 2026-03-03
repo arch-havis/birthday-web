@@ -1,0 +1,338 @@
+@import "tailwindcss";
+
+@theme {
+    --color-birthday-pink: #ff6b9d;
+    --color-birthday-purple: #f0a;
+    --color-birthday-gold: #ffd700;
+    --color-birthday-dark: #fff0f5;
+    --color-birthday-darker: #ffe4ef;
+    --color-birthday-light: #fff8fa;
+    --font-family-display: "Georgia", serif;
+}
+
+/* Base styles */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--color-birthday-dark);
+    color: #4a2040;
+    overflow-x: hidden;
+    font-family: system-ui, sans-serif;
+}
+
+/* Flame animation */
+@keyframes flicker {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(-1deg);
+        opacity: 1;
+    }
+
+    25% {
+        transform: scale(1.05) rotate(1deg);
+        opacity: 0.9;
+    }
+
+    50% {
+        transform: scale(0.95) rotate(-2deg);
+        opacity: 1;
+    }
+
+    75% {
+        transform: scale(1.02) rotate(2deg);
+        opacity: 0.95;
+    }
+}
+
+@keyframes flame-glow {
+
+    0%,
+    100% {
+        box-shadow: 0 0 20px 10px rgba(255, 165, 0, 0.4), 0 0 40px 20px rgba(255, 100, 0, 0.2);
+    }
+
+    50% {
+        box-shadow: 0 0 25px 12px rgba(255, 165, 0, 0.5), 0 0 50px 25px rgba(255, 100, 0, 0.3);
+    }
+}
+
+@keyframes smoke-rise {
+    0% {
+        opacity: 0.6;
+        transform: translateY(0) scale(1);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateY(-60px) scale(2);
+    }
+}
+
+@keyframes float-up {
+    0% {
+        transform: translateY(100vh) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-up {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scale-in {
+    0% {
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes pulse-glow {
+
+    0%,
+    100% {
+        text-shadow: 0 0 20px rgba(255, 107, 157, 0.4);
+    }
+
+    50% {
+        text-shadow: 0 0 30px rgba(255, 107, 157, 0.6), 0 0 50px rgba(255, 150, 200, 0.3);
+    }
+}
+
+@keyframes twinkle {
+
+    0%,
+    100% {
+        opacity: 0.3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes bounce-in {
+    0% {
+        transform: scale(0);
+    }
+
+    50% {
+        transform: scale(1.1);
+    }
+
+    70% {
+        transform: scale(0.95);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes shake-hint {
+
+    0%,
+    100% {
+        transform: rotate(0deg);
+    }
+
+    25% {
+        transform: rotate(-5deg);
+    }
+
+    75% {
+        transform: rotate(5deg);
+    }
+}
+
+.animate-flicker {
+    animation: flicker 0.3s ease-in-out infinite;
+}
+
+.animate-flame-glow {
+    animation: flame-glow 1.5s ease-in-out infinite;
+}
+
+.animate-smoke {
+    animation: smoke-rise 1.5s ease-out forwards;
+}
+
+.animate-float-up {
+    animation: float-up 6s linear forwards;
+}
+
+.animate-fade-in-up {
+    animation: fade-in-up 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+    animation: scale-in 0.5s ease-out forwards;
+}
+
+.animate-pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-twinkle {
+    animation: twinkle 3s ease-in-out infinite;
+}
+
+.animate-bounce-in {
+    animation: bounce-in 0.6s ease-out forwards;
+}
+
+.animate-shake-hint {
+    animation: shake-hint 0.5s ease-in-out infinite;
+}
+
+/* Photo backdrop columns — slow scroll downward, seamless infinite loop */
+@keyframes backdrop-scroll-down {
+    0% {
+        transform: translateY(-50%);
+    }
+
+    100% {
+        transform: translateY(0%);
+    }
+}
+
+.photo-backdrop-column {
+    animation: backdrop-scroll-down var(--scroll-duration, 40s) linear infinite;
+}
+
+/* Gift box wobble animation — gentle continuous */
+@keyframes gift-wobble {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    10% {
+        transform: rotate(-3deg) scale(1.02);
+    }
+
+    20% {
+        transform: rotate(3deg) scale(1);
+    }
+
+    30% {
+        transform: rotate(-2deg) scale(1.01);
+    }
+
+    40% {
+        transform: rotate(2deg) scale(1);
+    }
+
+    50% {
+        transform: rotate(0deg) scale(1.02);
+    }
+
+    60% {
+        transform: rotate(-2deg) scale(1);
+    }
+
+    70% {
+        transform: rotate(2deg) scale(1.01);
+    }
+
+    80% {
+        transform: rotate(-1deg) scale(1);
+    }
+
+    90% {
+        transform: rotate(1deg) scale(1);
+    }
+}
+
+/* Strong wobble — triggered on shake */
+@keyframes gift-wobble-strong {
+
+    0%,
+    100% {
+        transform: rotate(0deg) scale(1);
+    }
+
+    10% {
+        transform: rotate(-12deg) scale(1.08);
+    }
+
+    20% {
+        transform: rotate(10deg) scale(0.95);
+    }
+
+    30% {
+        transform: rotate(-8deg) scale(1.05);
+    }
+
+    40% {
+        transform: rotate(8deg) scale(0.98);
+    }
+
+    50% {
+        transform: rotate(-5deg) scale(1.03);
+    }
+
+    60% {
+        transform: rotate(5deg) scale(1);
+    }
+
+    70% {
+        transform: rotate(-3deg) scale(1.01);
+    }
+
+    80% {
+        transform: rotate(2deg) scale(1);
+    }
+
+    90% {
+        transform: rotate(-1deg) scale(1);
+    }
+}
+
+/* Gift box open — lid flies up */
+@keyframes gift-open-lid {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-120px) rotate(25deg);
+        opacity: 0;
+    }
+}
+
+.animate-gift-wobble {
+    animation: gift-wobble 2s ease-in-out infinite;
+}
+
+.animate-gift-wobble-strong {
+    animation: gift-wobble-strong 0.5s ease-in-out;
+}
+
+.animate-gift-open-lid {
+    animation: gift-open-lid 0.6s ease-out forwards;
+}
